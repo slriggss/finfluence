@@ -178,10 +178,23 @@ main.dash { max-width: 1200px; }
           translate: calc(var(--scroll) * -20vw) calc(var(--scroll) * 48vh); animation: drift2 46s ease-in-out infinite alternate; }
 .orb.o3 { --orb: var(--t3); width: 62vmax; height: 62vmax; left: 24vw; bottom: -34vmax;
           translate: calc(var(--scroll) * 16vw) calc(var(--scroll) * -34vh); animation: drift3 54s ease-in-out infinite alternate; }
+/* each page starts the orbs somewhere different (Today is the default above); scroll shifts them from there */
+.orbs[data-page="browse"] .o1 { left: auto; right: -20vmax; top: -18vmax;
+          translate: calc(var(--scroll) * -24vw) calc(var(--scroll) * 62vh); }
+.orbs[data-page="browse"] .o2 { right: auto; left: -22vmax; top: 38vh;
+          translate: calc(var(--scroll) * 22vw) calc(var(--scroll) * 30vh); }
+.orbs[data-page="browse"] .o3 { left: auto; right: 6vw; bottom: -34vmax;
+          translate: calc(var(--scroll) * -16vw) calc(var(--scroll) * -34vh); }
+.orbs[data-page="trends"] .o1 { top: auto; bottom: -24vmax; left: -20vmax;
+          translate: calc(var(--scroll) * 28vw) calc(var(--scroll) * -40vh); }
+.orbs[data-page="trends"] .o2 { right: auto; left: 30vw; top: -30vmax;
+          translate: calc(var(--scroll) * -12vw) calc(var(--scroll) * 55vh); }
+.orbs[data-page="trends"] .o3 { left: auto; bottom: auto; right: -26vmax; top: 42vh;
+          translate: calc(var(--scroll) * -18vw) calc(var(--scroll) * 26vh); }
 @keyframes drift1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(9vw, 7vh) scale(1.14); } }
 @keyframes drift2 { from { transform: translate(0, 0) scale(1.08); } to { transform: translate(-8vw, 9vh) scale(.94); } }
 @keyframes drift3 { from { transform: translate(0, 0) scale(.96); } to { transform: translate(-10vw, -6vh) scale(1.12); } }
-@media (prefers-reduced-motion: reduce) { .orb { animation: none; translate: none; } }
+@media (prefers-reduced-motion: reduce) { .orb, .orbs[data-page] .orb { animation: none; translate: none; } }
 
 /* a touch of frosted glass, so the orbs show through the cards and the nav bar */
 nav { background: color-mix(in srgb, var(--card) 86%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
