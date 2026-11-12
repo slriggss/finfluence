@@ -33,12 +33,54 @@ function renderBackdrop(page) {
   update();
 }
 
+// ---- Survey call to action ----
+// Paste the public link of the (anonymous) Google Form here. While it is empty, no survey button, banner or
+// pop-up appears anywhere on the site.
+const SURVEY_URL = "";
+const SURVEY_KEY = "finfluence-survey";   // "done" once the visitor opened or dismissed the pop-up
+const surveyState = () => { try { return localStorage.getItem(SURVEY_KEY) || ""; } catch (e) { return ""; } };
+const surveyMark = v => { try { localStorage.setItem(SURVEY_KEY, v); } catch (e) {} };
+const SURVEY_COPY = "8 quick questions, about 2 minutes, anonymous. A finfluencer is a financial education influencer.";
+const surveyLink = (cls, text) => `<a class="${cls}" data-survey href="${SURVEY_URL}" target="_blank" rel="noopener">${text}</a>`;
+
+// A slim banner under the page title (Browse and Trends; Today has its own card).
+function surveyBanner() {
+  const h1 = document.querySelector("main h1");
+  if (!SURVEY_URL || !h1) return;
+  h1.insertAdjacentHTML("afterend", `<div class="survey-strip"><span><b>How do you feel about money?</b> ${SURVEY_COPY}</span>` +
+    surveyLink("btn", "Take the survey") + `</div>`);
+}
+
+// The pop-up: about 10 seconds into a visit, once per visitor, never while offline.
+function surveyPopup() {
+  if (!SURVEY_URL || surveyState() || !("HTMLDialogElement" in window)) return;
+  setTimeout(() => {
+    if (surveyState() || navigator.onLine === false) return;
+    document.body.insertAdjacentHTML("beforeend",
+      `<dialog class="survey-dialog" aria-labelledby="sv-title"><form method="dialog">
+        <button class="sv-x" value="later" aria-label="Close">×</button>
+        <h2 id="sv-title">Help shape Finfluence</h2>
+        <p>How do you feel about money, and who do you learn from? ${SURVEY_COPY}</p>
+        <p class="sv-note">Your answers are anonymous and shared only as totals.</p>
+        <div class="sv-actions">${surveyLink("btn", "Take the survey")}<button class="btn ghost" value="later">Not now</button></div>
+      </form></dialog>`);
+    const d = document.querySelector(".survey-dialog");
+    d.addEventListener("close", () => { surveyMark("done"); d.remove(); });
+    d.addEventListener("click", e => { if (e.target === d) d.close(); });          // a click on the backdrop closes it
+    d.querySelector("[data-survey]").addEventListener("click", () => d.close());
+    d.showModal();
+  }, 10000);
+}
+
 function renderNav(active) {
   renderBackdrop(active);
   const links = [["index.html", "Today"], ["browse.html", "Browse"], ["trends.html", "Trends"]];
   document.body.insertAdjacentHTML("afterbegin",
     `<nav><span class="brand"><i class="mark"></i>Finfluence</span>` +
-    links.map(([h, t]) => `<a href="${h}" class="${h === active ? "on" : ""}">${t}</a>`).join("") + `</nav>`);
+    links.map(([h, t]) => `<a href="${h}" class="${h === active ? "on" : ""}">${t}</a>`).join("") +
+    (SURVEY_URL ? surveyLink("nav-cta", "Take the survey") : "") + `</nav>`);
+  if (active !== "index.html") surveyBanner();
+  surveyPopup();
 }
 
 // The service worker answers from its cache when the network is down, so this still works offline.

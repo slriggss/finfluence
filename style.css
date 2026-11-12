@@ -200,3 +200,34 @@ main.dash { max-width: 1200px; }
 nav { background: color-mix(in srgb, var(--card) 86%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .kpi, .panel, .runpill, .card, .chart-card { background: color-mix(in srgb, var(--card) 90%, transparent);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
+/* ===== Intro (definition) and survey call to action ===== */
+.grid.intro { align-items: stretch; }
+.intro .about:only-child { grid-column: 1 / -1; }
+.about h2 { font-size: 1.3rem; margin-bottom: 8px; }
+.about p { margin: 0 0 10px; max-width: 70ch; }
+.about p:last-child { margin-bottom: 0; }
+.about-def { font-size: 1.05rem; padding-left: 12px; border-left: 3px solid var(--accent2); }
+.cta { display: flex; flex-direction: column; gap: 6px; justify-content: center;
+       border-color: var(--accent); background: linear-gradient(135deg, var(--card) 55%, var(--line-soft)); }
+.cta .k-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.cta h2 { margin: 0; }
+.cta .panel-note { margin: 0 0 6px; }
+.btn { display: inline-block; align-self: flex-start; background: var(--accent); color: var(--accent-ink); border: 1.5px solid var(--accent);
+       border-radius: 999px; padding: 8px 18px; font-weight: 650; text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ring); }
+nav .nav-cta { margin-left: auto; padding: 6px 14px; background: var(--accent); color: var(--accent-ink); border-radius: 999px; }
+nav .nav-cta:hover { color: var(--accent-ink); filter: brightness(1.08); }
+.survey-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 4px 0 18px;
+                padding: 10px 14px; border: 1.5px solid var(--ring); border-radius: 12px; box-shadow: var(--shadow);
+                background: color-mix(in srgb, var(--card) 90%, transparent); font-size: .92rem; }
+.survey-dialog { max-width: min(440px, calc(100vw - 32px)); border: 1.5px solid var(--accent); border-radius: 16px; padding: 22px 24px;
+                 background: var(--card); color: var(--ink); box-shadow: var(--shadow-up); }
+.survey-dialog::backdrop { background: rgba(30, 12, 22, .5); }
+.survey-dialog h2 { margin: 0 0 8px; }
+.survey-dialog p { margin: 0 0 10px; }
+.survey-dialog .sv-note { color: var(--muted); font-size: .85rem; }
+.survey-dialog .sv-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.survey-dialog .btn { align-self: auto; font: inherit; font-weight: 650; }
+.sv-x { position: absolute; top: 8px; right: 10px; border: none; background: none; font-size: 1.6rem; line-height: 1; color: var(--muted); padding: 2px 8px; }

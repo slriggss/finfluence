@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#8a2f5b">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <main class="dash">
@@ -20,6 +20,15 @@
     </div>
     <div class="runpill" id="runpill"></div>
   </header>
+
+  <div class="grid intro">
+    <section class="panel span2 about">
+      <h2>What is a finfluencer?</h2>
+      <p class="about-def"><b>Finfluencer</b> <span class="muted">/ˈfɪn·flu·ən·sər/</span> · a financial education influencer: someone who teaches money skills such as budgeting, saving, investing and building wealth to an audience on social media.</p>
+      <p>Finfluence tracks 17 YouTube channels of women-focused and money-mindset finance creators and companies. Every day it records how their audiences grow and which channels moved the most. Alongside the numbers, a short anonymous survey asks how people feel about money and who they learn from.</p>
+    </section>
+    <aside class="panel cta" id="cta"></aside>
+  </div>
 
   <section class="kpis" id="kpis" aria-label="Headline numbers"></section>
 
@@ -60,9 +69,9 @@
     <div class="table-wrap" id="latest"></div>
   </section>
 </main>
-<script src="calc.js?v=7"></script>
-<script src="app.js?v=7"></script>
-<script src="charts.js?v=7"></script>
+<script src="calc.js?v=8"></script>
+<script src="app.js?v=8"></script>
+<script src="charts.js?v=8"></script>
 <script>
 renderNav("index.html");
 const TIERS = ["under 10K", "10K-100K", "100K-1M", "1M+"], TIER_VAR = ["--t1", "--t2", "--t3", "--t4"];
@@ -134,6 +143,12 @@ function stackOf(label, counts, colors) {
     counts.filter(c => c.n).map((c, i) => `<span style="flex:${c.n};background:${c.color}" title="${esc(c.name)}: ${c.n}"></span>`).join("") + `</div>` +
     `<div class="legend">` + counts.map(c => `<span><i style="background:${c.color}"></i>${esc(c.name)} · ${c.n}</span>`).join("") + `</div>`;
 }
+
+// The survey card sits beside the definition; with no survey link set it is removed and the definition fills the row.
+if (SURVEY_URL) {
+  $("#cta").innerHTML = `<div class="k-label">Survey</div><h2>How do you feel about money?</h2><p class="panel-note">${SURVEY_COPY}</p>` +
+    surveyLink("btn", "Take the survey");
+} else $("#cta").remove();
 
 loadData().then(({ rows, status, latest }) => {
   const dates = Calc.dates(rows), prev = dates.length > 1 ? dates[dates.length - 2] : null;
