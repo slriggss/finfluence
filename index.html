@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#8a2f5b">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <main class="dash">
@@ -22,10 +22,20 @@
   </header>
 
   <div class="grid intro">
-    <section class="panel span2 about">
-      <h2>What is a finfluencer?</h2>
-      <p class="about-def"><b>Finfluencer</b> <span class="muted">/ˈfɪn·flu·ən·sər/</span> · a financial education influencer: someone who teaches money skills such as budgeting, saving, investing and building wealth to an audience on social media.</p>
-      <p>Finfluence tracks 17 YouTube channels of women-focused and money-mindset finance creators and companies. Every day it records how their audiences grow and which channels moved the most. Alongside the numbers, a short anonymous survey asks how people feel about money and who they learn from.</p>
+    <section class="panel span2 about dict" aria-label="Definition of finfluencer">
+      <div class="dict-entry">
+        <p class="dict-line"><span class="dict-word">fin·flu·enc·er</span> <span class="dict-pron">/ˈfɪn·flu·ən·sər/</span> <span class="dict-pos">noun</span></p>
+        <ol class="dict-senses">
+          <li>A <b>financial education influencer</b>: someone who teaches money skills such as budgeting, saving, investing and building wealth to an audience on social media.
+            <span class="dict-ex">“She's a finfluencer who explains index funds in sixty seconds.”</span></li>
+        </ol>
+        <p class="dict-line"><span class="dict-word">fin·flu·ence</span> <span class="dict-pron">/ˈfɪn·flu·əns/</span> <span class="dict-pos">noun</span></p>
+        <ol class="dict-senses">
+          <li>The reach and sway of financial education influencers over how people learn about money.</li>
+        </ol>
+        <p class="dict-origin"><b>Origin</b> a blend of <i>financial</i> and <i>influencer</i>.</p>
+      </div>
+      <p class="about-body">Finfluence tracks 17 YouTube channels of women-focused and money-mindset finance creators and companies. Every day it records how their audiences grow and which channels moved the most. Alongside the numbers, a short anonymous survey asks how people feel about money and who they learn from.</p>
     </section>
     <aside class="panel cta" id="cta"></aside>
   </div>
@@ -69,9 +79,9 @@
     <div class="table-wrap" id="latest"></div>
   </section>
 </main>
-<script src="calc.js?v=8"></script>
-<script src="app.js?v=8"></script>
-<script src="charts.js?v=8"></script>
+<script src="calc.js?v=9"></script>
+<script src="app.js?v=9"></script>
+<script src="charts.js?v=9"></script>
 <script>
 renderNav("index.html");
 const TIERS = ["under 10K", "10K-100K", "100K-1M", "1M+"], TIER_VAR = ["--t1", "--t2", "--t3", "--t4"];

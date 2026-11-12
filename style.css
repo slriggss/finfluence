@@ -231,3 +231,21 @@ nav .nav-cta:hover { color: var(--accent-ink); filter: brightness(1.08); }
 .survey-dialog .sv-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 .survey-dialog .btn { align-self: auto; font: inherit; font-weight: 650; }
 .sv-x { position: absolute; top: 8px; right: 10px; border: none; background: none; font-size: 1.6rem; line-height: 1; color: var(--muted); padding: 2px 8px; }
+
+/* ===== The definition, set like a dictionary entry ===== */
+.panel.dict { background: color-mix(in srgb, var(--accent2) 9%, var(--card)); border-color: color-mix(in srgb, var(--accent2) 55%, var(--ring));
+              font-family: var(--font-head); }
+.dict-entry { column-width: 17em; column-gap: 2.2em; column-rule: 1px solid color-mix(in srgb, var(--accent2) 45%, var(--line));
+              padding-bottom: 10px; border-bottom: 3px double color-mix(in srgb, var(--accent2) 55%, var(--line)); margin-bottom: 12px; }
+.dict-line { margin: 0 0 2px; break-after: avoid; }
+.dict-line + .dict-senses + .dict-line { margin-top: 14px; }
+.dict-word { font-size: 1.55rem; font-weight: 700; color: var(--ink); letter-spacing: .01em; }
+.dict-pron { color: var(--muted); font-family: var(--font-body); font-size: .9rem; margin: 0 4px; }
+.dict-pos { font-style: italic; color: var(--accent); font-weight: 600; }
+.dict-senses { margin: 2px 0 0; padding-left: 1.4em; }
+.dict-senses li { margin: 0 0 6px; break-inside: avoid; }
+.dict-senses li::marker { font-weight: 700; color: var(--accent); }
+.dict-ex { display: block; margin-top: 3px; color: var(--muted); font-style: italic; font-size: .95rem; }
+.dict-origin { margin: 12px 0 0; font-size: .88rem; color: var(--muted); }
+.dict-origin b { font-variant: small-caps; letter-spacing: .06em; color: var(--accent); margin-right: 4px; }
+.panel.dict .about-body { font-family: var(--font-body); font-size: .92rem; color: var(--ink); }

@@ -1,6 +1,6 @@
 // Network first, so online visits always show the latest data; the cache is the offline fallback.
-const CACHE = "finfluence-v8";
-const SHELL = ["./", "index.html", "browse.html", "trends.html", "style.css?v=8", "app.js?v=8", "calc.js?v=8", "charts.js?v=8",
+const CACHE = "finfluence-v9";
+const SHELL = ["./", "index.html", "browse.html", "trends.html", "style.css?v=9", "app.js?v=9", "calc.js?v=9", "charts.js?v=9",
   "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "data/history.csv", "data/status.json"];
 
 self.addEventListener("install", e => {
